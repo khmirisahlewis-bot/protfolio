@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Raslen Khmiri — Développeur web, créateur de contenu et étudiant en informatique de gestion en Tunisie. Découvrez son parcours, ses projets et ses compétences.">
+    <meta name="theme-color" content="#08111f">
+    <title>Raslen Khmiri — Portfolio personnel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #08111f;
+            --panel: #101d30;
+            --panel2: #14243a;
+            --text: #edf4ff;
+            --muted: #9aabc1;
+            --line: rgba(181, 204, 235, .14);
+            --blue: #63a8ff;
+            --cyan: #66e0d0;
+            --white: #fff;
+            --shadow: 0 24px 70px rgba(0, 0, 0, .28)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Manrope, system-ui, sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(ellipse at 78% 12%, rgba(54, 126, 220, .16), transparent 35%), radial-gradient(ellipse at 5% 60%, rgba(64, 205, 190, .08), transparent 30%)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 44px));
+            margin: auto
+        }
+
+        .mono,
+        .eyebrow,
+        .nav a,
+        .tag,
+        .date,
+        .tiny {
+            font-family: 'DM Mono', monospace
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: .76rem;
+            letter-spacing: .15em;
+            text-transform: uppercase
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .section {
+            padding: 108px 0
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 42px
+        }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.08;
+            letter-spacing: -.055em;
+            margin: 10px 0 0
+        }
+
+        .section-head p {
+            max-width: 390px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 19px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--text);
+            font-weight: 700;
+            font-size: .88rem;
+            transition: .25s ease;
+            cursor: pointer;
+            background: rgba(255, 255, 255, .025)
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--blue);
+            box-shadow: 0 12px 28px rgba(68, 143, 235, .15)
+        }
+
+        .btn.primary {
+            background: linear-gradient(120deg, #4d94f3, #54cbbb);
+            color: #061322;
+            border: 0
+        }
+
+        .btn.primary:hover {
+            filter: brightness(1.1)
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(8, 17, 31, .78);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: -.04em;
+            font-size: 1.06rem
+        }
+
+        .brand span {
+            color: var(--cyan)
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 27px;
+            align-items: center
+        }
+
+        .navlinks a {
+            font-size: .76rem;
+            color: var(--muted);
+            transition: .2s
+        }
+
+        .navlinks a:hover {
+            color: var(--cyan)
+        }
+
+        .navright {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 8px 11px
+        }
+
+        .hero {
+            min-height: calc(100vh - 76px);
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 60px;
+            padding-top: 68px;
+            padding-bottom: 90px
+        }
+
+        .hero h1 {
+            font-size: clamp(3.4rem, 8vw, 6.8rem);
+            line-height: .98;
+            letter-spacing: -.085em;
+            margin: 22px 0
+        }
+
+        .hero h1 span {
+            color: var(--blue)
+        }
+
+        .hero-copy {
+            font-size: 1.08rem;
+            color: #b4c3d7;
+            max-width: 600px
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 42px;
+            color: var(--muted);
+            font-size: .82rem
+        }
+
+        .hero-meta b {
+            color: var(--text);
+            font-weight: 700
+        }
+
+        .portrait-stage {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 440px
+        }
+
+        .orbit {
+            position: absolute;
+            width: min(390px, 90vw);
+            aspect-ratio: 1;
+            border: 1px solid rgba(99, 168, 255, .25);
+            border-radius: 50%;
+            box-shadow: 0 0 90px rgba(65, 140, 238, .1), inset 0 0 70px rgba(65, 140, 238, .06)
+        }
+
+        .orbit:before,
+        .orbit:after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(102, 224, 208, .2);
+            border-radius: 50%;
+            inset: 24px
+        }
+
+        .orbit:after {
+            inset: -22px;
+            border-style: dashed;
+            animation: spin 45s linear infinite
+        }
+
+        .portrait-card {
+            position: relative;
+            width: 260px;
+            height: 330px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .025));
+            box-shadow: var(--shadow);
+            transform: rotate(3deg);
+            transition: .45s
+        }
+
+        .portrait-card:hover {
+            transform: rotate(0) translateY(-8px)
+        }
+
+        .portrait-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            filter: none;
+            transition: .4s
+        }
+
+        .portrait-card:hover img {
+            transform: scale(1.02)
+        }
+
+        .float-chip {
+            position: absolute;
+            background: #14243a;
+            border: 1px solid var(--line);
+            padding: 12px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-size: .78rem
+        }
+
+        .float-chip strong {
+            display: block;
+            color: var(--cyan);
+            font-size: 1rem
+        }
+
+        .chip-one {
+            top: 54px;
+            right: -4px
+        }
+
+        .chip-two {
+            bottom: 55px;
+            left: -12px
+        }
+
+        .scroll-note {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font: .68rem 'DM Mono';
+            color: var(--muted);
+            letter-spacing: .12em
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .025);
+            overflow: hidden
+        }
+
+        .stat {
+            padding: 24px 26px;
+            border-right: 1px solid var(--line)
+        }
+
+        .stat:last-child {
+            border: 0
+        }
+
+        .stat strong {
+            font-size: 1.65rem;
+            letter-spacing: -.06em;
+            display: block
+        }
+
+        .stat span {
+            font-size: .76rem;
+            color: var(--muted)
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 70px
+        }
+
+        .about-panel {
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(20, 36, 58, .9), rgba(13, 25, 42, .7));
+            position: relative;
+            overflow: hidden
+        }
+
+        .about-panel:after {
+            content: "PORTFOLIO";
+            position: absolute;
+            right: -8px;
+            bottom: -25px;
+            font-size: 3.4rem;
+            font-weight: 800;
+            letter-spacing: -.08em;
+            color: rgba(99, 168, 255, .08)
+        }
+
+        .about-panel h3 {
+            font-size: 1.45rem;
+            line-height: 1.25;
+            letter-spacing: -.04em;
+            margin: 12px 0
+        }
+
+        .about-panel p,
+        .about-text p {
+            color: var(--muted)
+        }
+
+        .about-text p {
+            margin-top: 0;
+            margin-bottom: 20px
+        }
+
+        .skill-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 25px
+        }
+
+        .tag {
+            font-size: .72rem;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: #c8d8ec;
+            background: rgba(255, 255, 255, .025);
+            transition: .2s
+        }
+
+        .tag:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-2px)
+        }
+
+        .experience {
+            position: relative;
+            margin-left: 8px
+        }
+
+        .experience:before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: linear-gradient(var(--blue), rgba(102, 224, 208, .15))
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 34px 42px
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 7px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 0 5px rgba(102, 224, 208, .08)
+        }
+
+        .timeline-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: start
+        }
+
+        .timeline-item h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            letter-spacing: -.03em
+        }
+
+        .timeline-item .org {
+            color: var(--cyan);
+            font-size: .85rem;
+            margin: 4px 0 10px
+        }
+
+        .date {
+            font-size: .69rem;
+            color: var(--muted);
+            white-space: nowrap
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            margin: 0;
+            max-width: 720px;
+            font-size: .92rem
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px
+        }
+
+        .project {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(20, 36, 58, .9), rgba(11, 22, 37, .9));
+            padding: 27px;
+            min-height: 270px;
+            position: relative;
+            overflow: hidden;
+            transition: .3s
+        }
+
+        .project:hover {
+            transform: translateY(-7px);
+            border-color: rgba(99, 168, 255, .55);
+            box-shadow: var(--shadow)
+        }
+
+        .project-no {
+            font: .72rem 'DM Mono';
+            color: var(--cyan)
+        }
+
+        .project h3 {
+            font-size: 1.35rem;
+            margin: 22px 0 9px;
+            letter-spacing: -.04em
+        }
+
+        .project p {
+            color: var(--muted);
+            font-size: .9rem;
+            max-width: 480px
+        }
+
+        .project .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 20px
+        }
+
+        .project .tags span {
+            font: .66rem 'DM Mono';
+            color: #b8c9de;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 5px 8px
+        }
+
+        .project-mark {
+            position: absolute;
+            right: 22px;
+            top: 17px;
+            font-size: 4rem;
+            line-height: 1;
+            color: rgba(99, 168, 255, .12);
+            font-weight: 800;
+            transition: .3s
+        }
+
+        .project:hover .project-mark {
+            transform: rotate(-12deg) scale(1.15);
+            color: rgba(102, 224, 208, .22)
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .edu {
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .025)
+        }
+
+        .edu .eyebrow {
+            font-size: .68rem
+        }
+
+        .edu h3 {
+            margin: 12px 0 5px
+        }
+
+        .edu p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .87rem
+        }
+
+        .achievement {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 35px;
+            align-items: center;
+            padding: 32px;
+            border: 1px solid rgba(102, 224, 208, .25);
+            border-radius: 18px;
+            background: linear-gradient(120deg, rgba(102, 224, 208, .09), rgba(99, 168, 255, .06))
+        }
+
+        .achievement h3 {
+            font-size: 1.7rem;
+            letter-spacing: -.05em;
+            margin: 9px 0
+        }
+
+        .achievement p {
+            color: var(--muted)
+        }
+
+        .achievement-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .achievement-details div {
+            padding: 16px;
+            border-radius: 10px;
+            background: rgba(8, 17, 31, .55);
+            border: 1px solid var(--line)
+        }
+
+        .achievement-details strong {
+            display: block;
+            font-size: 1.35rem
+        }
+
+        .achievement-details span {
+            color: var(--muted);
+            font-size: .72rem
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .language {
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .language strong {
+            display: block
+        }
+
+        .language span {
+            font-size: .78rem;
+            color: var(--muted)
+        }
+
+        .contact-box {
+            padding: 55px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: radial-gradient(circle at 90% 10%, rgba(99, 168, 255, .18), transparent 35%), linear-gradient(145deg, #12243b, #0c192a);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px
+        }
+
+        .contact-box h2 {
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.05;
+            letter-spacing: -.06em;
+            margin: 10px 0
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 520px
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 190px
+        }
+
+        .footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .76rem
+        }
+
+        .footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media(max-width:850px) {
+            .navlinks {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                padding: 20px 24px 26px;
+                background: #0b1728;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px
+            }
+
+            .navlinks.open {
+                display: flex
+            }
+
+            .menu-btn {
+                display: block
+            }
+
+            .navright .btn {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding-top: 70px
+            }
+
+            .hero-copy {
+                max-width: 680px
+            }
+
+            .portrait-stage {
+                min-height: 390px
+            }
+
+            .about-grid,
+            .achievement {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0
+            }
+
+            .stat:nth-child(-n+2) {
+                border-bottom: 1px solid var(--line)
+            }
+
+            .contact-box {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .contact-actions {
+                flex-direction: row;
+                flex-wrap: wrap
+            }
+        }
+
+        @media(max-width:560px) {
+            .wrap {
+                width: min(100% - 30px, 1120px)
+            }
+
+            .section {
+                padding: 76px 0
+            }
+
+            .section-head {
+                display: block
+            }
+
+            .section-head p {
+                margin-top: 15px
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 60px;
+                padding-bottom: 65px
+            }
+
+            .hero h1 {
+                font-size: clamp(3.25rem, 17vw, 5rem)
+            }
+
+            .hero-copy {
+                font-size: .98rem
+            }
+
+            .hero-meta {
+                gap: 12px 18px
+            }
+
+            .portrait-stage {
+                min-height: 340px
+            }
+
+            .orbit {
+                width: 285px
+            }
+
+            .portrait-card {
+                width: 205px;
+                height: 265px
+            }
+
+            .chip-one {
+                right: 0;
+                top: 35px
+            }
+
+            .chip-two {
+                left: 0;
+                bottom: 30px
+            }
+
+            .stats {
+                border-radius: 12px
+            }
+
+            .stat {
+                padding: 18px 15px
+            }
+
+            .stat strong {
+                font-size: 1.4rem
+            }
+
+            .project-grid,
+            .education-grid {
+                grid-template-columns: 1fr
+            }
+
+            .project {
+                min-height: 245px
+            }
+
+            .achievement {
+                padding: 23px
+            }
+
+            .achievement-details {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .achievement-details div {
+                padding: 11px
+            }
+
+            .achievement-details strong {
+                font-size: 1.1rem
+            }
+
+            .languages {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .timeline-top {
+                display: block
+            }
+
+            .date {
+                display: block;
+                margin-top: 5px
+            }
+
+            .contact-box {
+                padding: 28px 22px
+            }
+
+            .contact-actions {
+                flex-direction: column;
+                width: 100%
+            }
+
+            .contact-actions .btn {
+                width: 100%
+            }
+
+            .footer .wrap {
+                display: block
+            }
+
+            .footer .wrap span {
+                display: block;
+                margin: 5px 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap nav"><a class="brand" href="#home">PORTFOLIO<span>.</span></a>
+            <nav class="navlinks" id="navlinks"><a href="#about">À PROPOS</a><a href="#experience">EXPÉRIENCES</a><a
+                    href="#work">PROJETS</a><a href="#education">FORMATION</a><a href="#contact">CONTACT</a></nav>
+            <div class="navright"><a class="btn" href="assets/raslen-cv.pdf" target="_blank" rel="noopener">Voir mon CV
+                    ↗</a><button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu"
+                    aria-expanded="false">☰</button></div>
+        </div>
+    </header>
+    <main id="home">
+        <section class="wrap hero">
+            <div>
+                <div class="eyebrow">DÉVELOPPEUR WEB · ÉTUDIANT EN INFORMATIQUE DE GESTION · CRÉATEUR DE CONTENU</div>
+                <h1>Je transforme<br>les idées en <span>expériences</span><br>numériques.</h1>
+                <p class="hero-copy">Je suis Raslen Khmiri, étudiant en informatique de gestion à l’ESSECT, développeur
+                    web et créateur de contenu en Tunisie. J’aime transformer les idées en expériences numériques utiles
+                    et rendre la technologie plus accessible.</p>
+                <div class="hero-actions"><a class="btn primary" href="#work">Découvrir mes projets <span>↗</span></a><a
+                        class="btn" href="#contact">Me contacter</a></div>
+                <div class="hero-meta"><span><b>Localisation</b> Tunis, Tunisie</span><span><b>Spécialité</b> Web et
+                        e-commerce</span><span><b>Disponibilité</b> Ouvert aux opportunités</span></div>
+            </div>
+            <div class="portrait-stage">
+                <div class="orbit"></div>
+                <div class="portrait-card"><img src="assets/raslen-portrait.webp" alt="Portrait de Raslen Khmiri"></div>
+                <div class="float-chip chip-one"><strong>01</strong>Curieux de nature</div>
+                <div class="float-chip chip-two"><strong>Créer · Apprendre · Partager</strong>Ma philosophie</div>
+            </div>
+            <div class="scroll-note">DÉFILER POUR EXPLORER ↓</div>
+        </section>
+        <div class="wrap">
+            <div class="stats reveal">
+                <div class="stat"><strong>3+</strong><span>Domaines d’expérience</span></div>
+                <div class="stat"><strong>4</strong><span>Langues parlées</span></div>
+                <div class="stat"><strong>2026</strong><span>Stage en développement web</span></div>
+                <div class="stat"><strong>21.1 km</strong><span>Finisher du semi-marathon</span></div>
+            </div>
+        </div>
+        <section class="section wrap" id="about">
+            <div class="section-head reveal">
+                <div>
+                    <div class="eyebrow">01 / À PROPOS</div>
+                    <h2>Un mélange de technologie,<br>gestion et créativité.</h2>
+                </div>
+                <p>Des expériences variées, un même objectif : créer des solutions utiles, réfléchies et faciles à
+                    comprendre.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-panel reveal">
+                    <div class="eyebrow">EN QUELQUES MOTS</div>
+                    <h3>Esprit curieux.<br>Approche concrète.</h3>
+                    <p>Je combine la curiosité d’un développeur, la vision d’un étudiant en gestion et les compétences
+                        de communication d’un créateur de contenu.</p><a class="btn"
+                        href="https://www.linkedin.com/in/khmiri-raslen" target="_blank" rel="noopener">Mon profil
+                        LinkedIn ↗</a>
+                </div>
+                <div class="about-text reveal">
+                    <p>Je poursuis une formation en informatique de gestion à l’ESSECT depuis 2025. Je m’intéresse à la
+                        rencontre entre technologie et besoins concrets : créer des sites web, comprendre le parcours
+                        client et découvrir comment les outils numériques peuvent accompagner les entreprises.</p>
+                    <p>Lors de mon stage chez Hanout.cc, j’ai contribué au développement d’un site e-commerce avec HTML,
+                        CSS et JavaScript. En parallèle, enseigner l’anglais et l’informatique aux enfants m’a appris à
+                        expliquer les notions avec clarté. La création de contenu a également renforcé ma communication
+                        et ma créativité.</p>
+                    <p>Je souhaite continuer à progresser en développement web, approfondir mes compétences full-stack
+                        et rejoindre une équipe où je pourrai apprendre tout en réalisant des produits utiles.</p>
+                    <div class="skill-cloud"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span><span class="tag">Python</span><span
+                            class="tag">Algorithmes</span><span class="tag">Miro</span><span
+                            class="tag">E-commerce</span><span class="tag">Outils d’IA</span><span class="tag">Création
+                            de contenu</span><span class="tag">Enseignement</span><span class="tag">Organisation
+                            d’équipe</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="section wrap" id="experience">
+            <div class="section-head reveal">
+                <div>
+                    <div class="eyebrow">02 / EXPÉRIENCES</div>
+                    <h2>Mes expériences,<br>apprendre en faisant.</h2>
+                </div>
+                <p>Des expériences concrètes en développement web, enseignement, communication et travail d’équipe.</p>
+            </div>
+            <div class="experience reveal">
+                <article class="timeline-item">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Enseignant d’anglais</h3>
+                            <div class="org">Language and Programming Center · Groupes d’enfants</div>
+                        </div><span class="date">SEPTEMBRE 2026 · 1 MOIS</span>
+                    </div>
+                    <p>J’ai enseigné l’anglais à des groupes d’enfants pendant 7 jours (du 1er au 8 septembre 2026), en
+                        utilisant le manuel Headway. J’ai conçu des séances axées sur l’expression orale et la
+                        compréhension orale, au-delà de la grammaire.</p>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Enseignant d’informatique pour enfants</h3>
+                            <div class="org">Language and Programming Center · Tunis</div>
+                        </div><span class="date">AOÛT 2026 · 1 MOIS</span>
+                    </div>
+                    <p>J’ai enseigné l’informatique à des enfants pendant 10 jours (du 20 au 30 août 2026) :
+                        développement web, Python, bases de la programmation et algorithmes. J’ai expliqué la logique
+                        étape par étape pour leur permettre de réaliser de petits projets.</p>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Stagiaire en développement web</h3>
+                            <div class="org">Hanout.cc · Borj Cedria, gouvernorat de Ben Arous</div>
+                        </div><span class="date">JUILLET – AOÛT 2026 · 2 MOIS</span>
+                    </div>
+                    <p>J’ai contribué au développement d’un site e-commerce avec HTML, CSS et JavaScript. J’ai travaillé
+                        sur la structure du site et le front-end, participé à la mise en place d’éléments interactifs et
+                        à l’organisation des composants, tout en développant mon expérience du travail en équipe.</p>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Membre · Logistique et organisation</h3>
+                            <div class="org">The Volunteers</div>
+                        </div><span class="date">JUILLET – NOVEMBRE 2017 · 5 MOIS</span>
+                    </div>
+                    <p>J’ai participé à des activités de dessin dans des écoles auprès d’enfants. J’ai organisé les
+                        besoins de l’équipe et préparé la liste du matériel à acheter pour chaque activité.</p>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Créateur de contenu et développeur web</h3>
+                            <div class="org">Activité indépendante</div>
+                        </div><span class="date">EN CONTINU</span>
+                    </div>
+                    <p>Je réalise des sites web avec HTML, CSS et JavaScript et crée du contenu pour TikTok, Instagram
+                        et Facebook. Cette activité développe ma créativité, mon aisance à communiquer et ma capacité à
+                        présenter des idées clairement.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section wrap" id="work">
+            <div class="section-head reveal">
+                <div>
+                    <div class="eyebrow">03 / PROJETS</div>
+                    <h2>Mes réalisations<br>et contributions.</h2>
+                </div>
+                <p>Un aperçu de mes projets pratiques et de mes activités créatives.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project reveal">
+                    <div class="project-mark">01</div>
+                    <div class="project-no">PROJET PRINCIPAL / 2026</div>
+                    <h3>Hanout — Site e-commerce</h3>
+                    <p>Contribution au développement d’un site de commerce en ligne pendant mon stage de juillet à août
+                        2026. Structure planifiée à l’aide de cartes mentales sur Miro, développement front-end et
+                        utilisation d’outils d’IA pour accélérer certaines étapes.</p>
+                    <div class="tags">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Miro</span><span>E-commerce</span>
+                    </div>
+                </article>
+                <article class="project reveal">
+                    <div class="project-mark">02</div>
+                    <div class="project-no">ENSEIGNEMENT / PÉDAGOGIE</div>
+                    <h3>Rendre la technologie accessible</h3>
+                    <p>Initiation des enfants à la programmation, à Python, aux algorithmes et à l’anglais. Transformer
+                        des notions complexes en explications progressives et en petits projets pratiques.</p>
+                    <div class="tags">
+                        <span>Python</span><span>Algorithmes</span><span>Communication</span><span>Préparation de
+                            cours</span></div>
+                </article>
+                <article class="project reveal">
+                    <div class="project-mark">03</div>
+                    <div class="project-no">CRÉATION / INDÉPENDANT</div>
+                    <h3>Création de contenu</h3>
+                    <p>Création et partage de contenu sur TikTok, Instagram et Facebook. Une activité qui renforce ma
+                        communication, ma créativité et ma confiance.</p>
+                    <div class="tags"><span>Storytelling</span><span>Réseaux sociaux</span><span>Communication</span>
+                    </div>
+                </article>
+                <article class="project reveal">
+                    <div class="project-mark">04</div>
+                    <div class="project-no">ENGAGEMENT / ESPRIT D’ÉQUIPE</div>
+                    <h3>Les Volontaires</h3>
+                    <p>Participation à des activités scolaires : organisation pratique, préparation du matériel et
+                        soutien à l’équipe pour le bon déroulement des activités.</p>
+                    <div class="tags"><span>Bénévolat</span><span>Logistique</span><span>Travail d’équipe</span></div>
+                </article>
+            </div>
+            <p class="muted tiny" style="margin-top:18px">Les descriptions des projets s’appuient sur les expériences
+                communiquées et mon CV. Aucun projet client ni démonstrateur non vérifié n’est présenté.</p>
+        </section>
+        <section class="section wrap" id="education">
+            <div class="section-head reveal">
+                <div>
+                    <div class="eyebrow">04 / FORMATION & DISTINCTIONS</div>
+                    <h2>Toujours apprendre.<br>Toujours avancer.</h2>
+                </div>
+                <p>Construire des bases solides en informatique de gestion et continuer à apprendre au-delà des cours.
+                </p>
+            </div>
+            <div class="education-grid reveal">
+                <article class="edu">
+                    <div class="eyebrow">2025 — AUJOURD’HUI</div>
+                    <h3>Informatique de gestion</h3>
+                    <p>ESSECT · Tunis<br>Formation en cours</p>
+                </article>
+                <article class="edu">
+                    <div class="eyebrow">2025 · MENTION ASSEZ BIEN</div>
+                    <h3>Baccalauréat en sciences informatiques</h3>
+                    <p>Lycée de Borj Cedria</p>
+                </article>
+            </div>
+            <div style="height:22px"></div>
+            <div class="achievement reveal">
+                <div>
+                    <div class="eyebrow">ACCOMPLISSEMENT PERSONNEL · 06 DÉC. 2026</div>
+                    <h3>J’ai terminé le semi-marathon.</h3>
+                    <p>J’ai terminé le semi-marathon du 39e Marathon COMAR Tunis–Carthage. Un défi personnel qui
+                        rappelle l’importance de la régularité, aussi bien dans le sport que dans les projets.</p><a
+                        class="btn" href="assets/semi-marathon-certificate.pdf" target="_blank" rel="noopener">Voir le
+                        certificat de finisher ↗</a>
+                </div>
+                <div class="achievement-details">
+                    <div><strong>2:08:36</strong><span>Temps</span></div>
+                    <div><strong>9.84</strong><span>Vitesse (certificat)</span></div>
+                    <div><strong>1610</strong><span>Classement</span></div>
+                </div>
+            </div>
+            <div style="height:42px"></div>
+            <div class="eyebrow" style="margin-bottom:15px">LANGUES</div>
+            <div class="languages reveal">
+                <div class="language"><strong>Arabe</strong><span>Langue maternelle</span></div>
+                <div class="language"><strong>Anglais</strong><span>B2 · Bon niveau oral</span></div>
+                <div class="language"><strong>Français</strong><span>B1–B2</span></div>
+                <div class="language"><strong>Espagnol</strong><span>Notions de base</span></div>
+            </div>
+        </section>
+        <section class="section wrap" id="contact">
+            <div class="contact-box reveal">
+                <div>
+                    <div class="eyebrow">05 / CONTACT</div>
+                    <h2>Une idée ?<br>Construisons-la.</h2>
+                    <p>Je suis à la recherche d’opportunités pour progresser en développement web, apprendre au sein
+                        d’une équipe et contribuer à des projets numériques utiles. N’hésitez pas à me contacter.</p>
+                    <div class="muted tiny">TUNIS, TUNISIE · +216 52 361 421</div>
+                </div>
+                <div class="contact-actions"><a class="btn primary" href="mailto:RaslenKhmiri26@gmail.com">M’envoyer un
+                        e-mail ↗</a><a class="btn" href="https://www.linkedin.com/in/khmiri-raslen" target="_blank"
+                        rel="noopener">Me retrouver sur LinkedIn ↗</a><a class="btn" href="assets/raslen-cv.pdf"
+                        target="_blank" rel="noopener">Consulter mon CV ↗</a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap"><span>© <span id="year"></span> Raslen Khmiri. Conçu avec curiosité.</span><span>Développement
+                web · Informatique de gestion · Création de contenu</span><a href="#home">Retour en haut ↑</a></div>
+    </footer>
+    <script>
+        const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('navlinks'); menuBtn.addEventListener('click', () => {const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰'}); nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = '☰'})); document.getElementById('year').textContent = new Date().getFullYear(); const observer = new IntersectionObserver(entries => entries.forEach(entry => {if (entry.isIntersecting) {entry.target.classList.add('visible'); observer.unobserve(entry.target)} }), {threshold: .12}); document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
